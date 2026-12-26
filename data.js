@@ -257,7 +257,7 @@ window.KORE_DATA = {
       "status": "OK",
       "tier": "Tier B",
       "tierFull": "Tier B (Metro/City Growth — Bi-weekly)",
-      "action": "Noida HQ Nearby Field Shoot Hub"
+      "action": "Noida Local Creators Hub + Counter UGC"
     },
     {
       "id": 16,
@@ -376,7 +376,7 @@ window.KORE_DATA = {
       "status": "M3 BARTER HUB",
       "tier": "Tier C",
       "tierFull": "Tier C (Emerging Town — Monthly/Micro)",
-      "action": "Mathura-Hathras Weekend Loop Barter + Map Link"
+      "action": "Mathura-Hathras Local Creator Barter + Map Link"
     },
     {
       "id": 23,
@@ -631,7 +631,7 @@ window.KORE_DATA = {
       "status": "OK",
       "tier": "Tier A",
       "tierFull": "Tier A (Cluster Hub — Weekly Creator)",
-      "action": "M1 Braj Creator Saturday"
+      "action": "M1 Braj Local Shoot"
     },
     {
       "id": 38,
@@ -648,7 +648,7 @@ window.KORE_DATA = {
       "status": "OK",
       "tier": "Tier A",
       "tierFull": "Tier A (Cluster Hub — Weekly Creator)",
-      "action": "M1 Braj Creator Saturday"
+      "action": "M1 Braj Local Shoot"
     },
     {
       "id": 39,
@@ -1118,7 +1118,7 @@ window.KORE_DATA = {
       "pctWidth": 100,
       "tone": "pink",
       "cities": "Agra (9), Mathura (8), Hathras (2), Kasganj (1)",
-      "loop": "M1 Pilot West Anchor — Creator Saturdays cover 3–4 nearby stores per trip, beating Value Plus's 2.2K Agra Shorts & Shah Market cash risk.",
+      "loop": "M1 Pilot West Pod — Local Agra & Mathura creators shoot on-site inside 20 neighborhood KORE outlets, outperforming Value Plus's 2.2K Agra Shorts & Shah Market cash risk.",
       "note": "Includes 2 dedicated EROK accessory outlets (Sanjay Palace 3 Agra & Vikas Bazar 2 Mathura), 5.0★ Kamla Nagar flagship, and billing-QR review push for Sanjay Place (3.0★).",
       "img": "assets/03_NanoBanana_Scenes/scene_12_agra_taj_unboxing.jpg",
       "alt": "Agra Tajganj golden-hour 5G unboxing Reel scene for KORE Braj Belt cluster"
@@ -1142,7 +1142,7 @@ window.KORE_DATA = {
       "pctWidth": 70,
       "tone": "yellow",
       "cities": "Moradabad (3), Noida / GBN (3), Aligarh (2), Rampur (2), Chandausi / Sambhal (2), Amroha (1), Meerut (1)",
-      "loop": "Noida Sec-142 HQ Field Lab — Instant same-day Noida/GBN shoots + M2 AMU Aligarh & Meerut flagship tech bursts.",
+      "loop": "West & NCR Pod — Instant same-day local shoots in Noida/GBN + AMU Aligarh & Meerut creators filming store EMI & EROK UGC remotely.",
       "note": "Combines Noida Sec-18 / Greater Noida same-day showroom shoots with AMU Aligarh campus barter and Moradabad / Rampur regional tech reels.",
       "img": "assets/05_Stock_and_UP_City_Visuals/stock_12_noida_skyline.jpg",
       "alt": "Noida skyline anchoring KORE Sector-142 headquarters and West & NCR 14-store cluster"
@@ -2052,7 +2052,7 @@ window.KORE_DATA = {
       "hook": "48-hour weekend Creator Saturday countdown for Kanpur Canal Patri (first 20 get EROK gift).",
       "cta": "Swipe-up Google Maps pin drives weekend footfall bursts in clusters.",
       "code": "KNP-CANAL-DROP",
-      "why": "Creates offline urgency around weekend field visits without heavy cashback discounting."
+      "why": "Creates local weekend counter urgency for neighborhood creator drops without heavy cashback discounting.",
     }
   ],
   "pillars": [
@@ -2399,7 +2399,7 @@ window.KORE_DATA = {
         { "label": "3–5 km Geo Spark Boosts (4 × ₹12,000)", "amount": 48000 },
         { "label": "KORE Dilayega MORE Pool (2 × ₹12,500)", "amount": 25000 },
         { "label": "Store QR Tent Cards & Print (2 × ₹5,000)", "amount": 10000 },
-        { "label": "Noida-to-UP Cluster Travel (2 × ₹7,500)", "amount": 15000 }
+        { "label": "Creator Shoot & Counter UGC Kits (2 × ₹7,500)", "amount": 15000 }
       ],
       "breakdown": [
         { "label": "Activity\nValue", "amount": 243000, "tone": "yellow" },
@@ -2431,7 +2431,7 @@ window.KORE_DATA = {
         { "label": "3–5 km Geo Spark Boosts (7 × ₹12,000)", "amount": 84000 },
         { "label": "KORE Dilayega MORE Pool (3 × ₹12,500)", "amount": 37500 },
         { "label": "Store QR Tent Cards & Print (3 × ₹5,000)", "amount": 15000 },
-        { "label": "Noida-to-UP Cluster Travel (3 × ₹7,500)", "amount": 22500 }
+        { "label": "Creator Shoot & Counter UGC Kits (3 × ₹7,500)", "amount": 22500 }
       ],
       "breakdown": [
         { "label": "Activity\nValue", "amount": 417000, "tone": "yellow" },
@@ -2463,7 +2463,7 @@ window.KORE_DATA = {
         { "label": "3–5 km Geo Spark Boosts (7 × ₹12,000)", "amount": 84000 },
         { "label": "KORE Dilayega MORE Pool (3 × ₹12,500)", "amount": 37500 },
         { "label": "Store QR Tent Cards & Print (3 × ₹5,000)", "amount": 15000 },
-        { "label": "Noida-to-UP Cluster Travel (3 × ₹7,500)", "amount": 22500 }
+        { "label": "Creator Shoot & Counter UGC Kits (3 × ₹7,500)", "amount": 22500 }
       ],
       "breakdown": [
         { "label": "Activity\nValue", "amount": 417000, "tone": "yellow" },
@@ -2495,7 +2495,7 @@ window.KORE_DATA = {
         { "label": "3–5 km Geo Spark Boosts (12 × ₹12,000)", "amount": 144000 },
         { "label": "KORE Dilayega MORE Pool (5 × ₹12,500)", "amount": 62500 },
         { "label": "Store QR Tent Cards & Print (4 × ₹5,000)", "amount": 20000 },
-        { "label": "Noida-to-UP Cluster Travel (4 × ₹7,500)", "amount": 30000 }
+        { "label": "Creator Shoot & Counter UGC Kits (4 × ₹7,500)", "amount": 30000 }
       ],
       "breakdown": [
         { "label": "Activity\nValue", "amount": 679500, "tone": "yellow" },
@@ -2517,7 +2517,7 @@ window.KORE_DATA = {
       "actions": [
         "Publish /up-offers creator hub with Meta Pixel & UTM tracking; refresh Linktree bio & Threads URL.",
         "Relaunch KORE Creative Club WhatsApp into West/Central/East UP broadcast lists; lock 25–29 M1 creators.",
-        "Run Creator Saturdays in Agra, Mathura, Noida & Varanasi; seed 20 EROK barter units (₹18K store cost).",
+        "Brief local creators in Agra, Mathura, Noida & Varanasi to shoot & edit on-site; seed 20 EROK barter units (₹18K store cost) + start counter buyer UGC clips.",
         "Gate 1 Check: verify 130+ billed orders (₹2,45,375 profit vs ₹2,07,720 net cash) before unlocking M2 Scale."
       ],
       "targets": [
@@ -2583,7 +2583,7 @@ window.KORE_DATA = {
       "week": "Week 1",
       "phase": "Phase 1: Hygiene & Setup",
       "clusters": "All 65 UP Stores + HQ Digital",
-      "actions": "Publish UP Creator Hub (/up-offers) with Meta Pixel + refresh Linktree bio; generate 65 Store QR & POS coupon codes; audit Noida Sec-18 store personally for Creator Saturdays.",
+      "actions": "Publish UP Creator Hub (/up-offers) with Meta Pixel + refresh Linktree bio; generate 65 Store QR & POS coupon codes; ship shot lists & counter UGC tent cards to store managers.",
       "deliverables": "UP Creator Hub + Dynamic QR Print Pack + 65 Coupon Codes",
       "owner": "Manvendra + TechGrindX Dev",
       "gate": "100% UP store links & QR ready"
@@ -2601,7 +2601,7 @@ window.KORE_DATA = {
       "week": "Week 3",
       "phase": "Phase 2: Pilot Launch (West UP)",
       "clusters": "Agra (Sanjay Place/Kamla Nagar), Mathura, Noida",
-      "actions": "First 'Creator Saturday' shoots in Agra/Mathura + TekEasy Sec-18 Noida; seed 10 EROK barter units; film '₹19 cover / ₹99 neckband' & 'Bina Credit Card EMI' Reels.",
+      "actions": "Local creators shoot first Agra/Mathura & Noida Sec-18 in-store Reels + counter UGC reactions; seed 10 EROK barter units; deliver edited 9:16 cuts + raw B-roll.",
       "deliverables": "12 IG Reels + 24 Stories + 1 YT Short + OQCO Hooks",
       "owner": "Manvendra + Shared Video Editor",
       "gate": "150K+ views; baseline POS code scans"
@@ -2711,7 +2711,7 @@ window.KORE_DATA = {
     },
     {
       "id": "fix6",
-      "text": "Allocate 20 EROK audio barter kits (₹900 store cost) & lock Saturday field shoot slots in Braj, VNS & Noida"
+      "text": "Allocate 20 EROK audio barter kits (₹900 store cost) & dispatch remote shot-lists + UGC counter guides to M1 creators"
     }
   ]
 };
