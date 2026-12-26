@@ -1734,7 +1734,7 @@ window.KORE_DATA = {
         { "img": "assets/08_21st_Reels/r1_s1.png", "label": "01 Hook · 57% UP EMIs", "block": "mg-hook-stat-shock", "note": "Opens on Tier-2/3 NBFC Aadhaar EMI proof (57% UP buyers finance without credit cards)." },
         { "img": "assets/08_21st_Reels/r1_s2a.png", "label": "02 Wipe · ₹99 EROK", "block": "word-curtain-wipe", "note": "Knockout Neo-Memphis headline slams the ₹99 EROK accessory + 0% EMI price hook." },
         { "img": "assets/08_21st_Reels/r1_s2b.png", "label": "03 Proof · EROK Kit", "block": "word-curtain-wipe", "note": "Reveals KORE's 43%-margin EROK earbuds, neckband, charger & case bundle (+₹650 attach)." },
-        { "img": "assets/08_21st_Reels/r1_s3.png", "label": "04 Angle · In-Store", "block": "planet-ring-headline", "note": "29 local UP creators shoot inside neighborhood outlets with zero HQ shoot travel." },
+        { "img": "assets/08_21st_Reels/r1_s3.png", "label": "04 Angle · In-Store", "block": "planet-ring-headline", "note": "29 local UP creators shoot on-site inside neighborhood outlets guided remotely from Noida." },
         { "img": "assets/08_21st_Reels/r1_s4.png", "label": "05 CTA · Billing QR", "block": "qr-end-card", "note": "Closes with scannable store QR + POS code KOREVNS-DIKSHANT for counter attribution." }
       ]
     },
