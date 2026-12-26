@@ -972,6 +972,7 @@
   const modalController = (function () {
     let lastFocused = null;
     let initialized = false;
+    let activeCleanup = null;
 
     function getEls() {
       return {
@@ -984,7 +985,15 @@
       };
     }
 
+    function runCleanup() {
+      if (typeof activeCleanup === 'function') {
+        try { activeCleanup(); } catch (err) {}
+        activeCleanup = null;
+      }
+    }
+
     function close() {
+      runCleanup();
       const { modal, bodyEl, extLink } = getEls();
       if (!modal || modal.hidden) return;
       modal.hidden = true;
@@ -1019,8 +1028,10 @@
       });
     }
 
-    function open({ pill, title, bodyHtml, externalUrl, externalLabel }) {
+    function open({ pill, title, bodyHtml, externalUrl, externalLabel, onClose }) {
       ensureInit();
+      runCleanup();
+      activeCleanup = typeof onClose === 'function' ? onClose : null;
       const { modal, closeBtn, pillEl, titleEl, bodyEl, extLink } = getEls();
       if (!modal) return;
       lastFocused = document.activeElement;
@@ -1162,39 +1173,68 @@
   }
 
   /* ========================================================================
-     14. Section 10: #examples 10 Verified High-Reach Video Showcase
+     14. Section 10: #examples 21st.dev Strategy Reels + 16 Video Benchmarks
      ======================================================================== */
   function initExamplesSection() {
     const grid = qs('#examples-grid');
+    const countBadge = qs('#examples-count-badge');
+    const catBtns = qsa('[data-video-cat]');
     const examples = Array.isArray(DATA.videoExamples) ? DATA.videoExamples : [];
     if (!grid || !examples.length) return;
 
-    grid.innerHTML = examples.map((ex) =>
-      '<article class="m-card m-card--clip example-card mi-velocity-tilt" data-mi="velocity-tilt" data-example-id="' + escapeHtml(ex.id) + '">' +
-        '<div class="example-media">' +
-          '<button type="button" class="example-play" data-play-example="' + escapeHtml(ex.id) + '" aria-label="Play ' + escapeHtml(ex.title) + ' by ' + escapeHtml(ex.handle) + '">' +
-            '<img src="' + escapeHtml(ex.thumb) + '" alt="' + escapeHtml(ex.title) + '" loading="lazy">' +
-            '<span class="example-play-tag">' + escapeHtml(ex.tag) + '</span>' +
-            '<span class="example-play-btn" aria-hidden="true">' +
-              '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>' +
-            '</span>' +
-          '</button>' +
-        '</div>' +
-        '<div class="example-body">' +
-          '<div class="example-tags">' +
-            '<span class="m-chip m-chip--ink">' + escapeHtml(ex.kind) + '</span>' +
-            '<span class="example-stat">' + escapeHtml(ex.viewsText) + ' · ' + escapeHtml(ex.dateText) + '</span>' +
-          '</div>' +
-          '<h3 class="display example-title">' + escapeHtml(ex.title) + '</h3>' +
-          '<p class="example-channel">' + escapeHtml(ex.channel) + ' (' + escapeHtml(ex.handle) + ')</p>' +
-          '<p class="example-hook"><strong>Copy for UP:</strong> ' + escapeHtml(ex.hookForUp) + '</p>' +
-          '<div class="example-foot">' +
-            '<span class="example-pillar">' + escapeHtml(ex.pillarLabel) + '</span>' +
-            '<a class="m-link example-link" href="' + escapeHtml(ex.url) + '" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>' +
-          '</div>' +
-        '</div>' +
-      '</article>'
-    ).join('');
+    let activeCat = 'ALL';
+
+    function renderExamples() {
+      const list = activeCat === 'ALL'
+        ? examples
+        : examples.filter((ex) => ex.cat === activeCat);
+
+      if (countBadge) {
+        countBadge.textContent = 'Showing ' + list.length + ' of ' + examples.length + ' Videos';
+      }
+
+      grid.innerHTML = list.map((ex) => {
+        const linkLabel = ex.is21stReel ? 'Open in 21st.dev ↗' : 'Watch on YouTube ↗';
+        const ariaVerb = ex.is21stReel ? 'Play interactive 21st.dev Reel ' : 'Play ';
+        return (
+          '<article class="m-card m-card--clip example-card mi-velocity-tilt" data-mi="velocity-tilt" data-example-id="' + escapeHtml(ex.id) + '">' +
+            '<div class="example-media">' +
+              '<button type="button" class="example-play" data-play-example="' + escapeHtml(ex.id) + '" aria-label="' + ariaVerb + escapeHtml(ex.title) + ' by ' + escapeHtml(ex.handle) + '">' +
+                '<img src="' + escapeHtml(ex.thumb) + '" alt="' + escapeHtml(ex.title) + '" loading="lazy">' +
+                '<span class="example-play-tag">' + escapeHtml(ex.tag) + '</span>' +
+                '<span class="example-play-btn" aria-hidden="true">' +
+                  '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>' +
+                '</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="example-body">' +
+              '<div class="example-tags">' +
+                '<span class="m-chip m-chip--ink">' + escapeHtml(ex.kind) + '</span>' +
+                '<span class="example-stat">' + escapeHtml(ex.viewsText) + ' · ' + escapeHtml(ex.dateText) + '</span>' +
+              '</div>' +
+              '<h3 class="display example-title">' + escapeHtml(ex.title) + '</h3>' +
+              '<p class="example-channel">' + escapeHtml(ex.channel) + ' (' + escapeHtml(ex.handle) + ')</p>' +
+              '<p class="example-hook"><strong>Strategy Fit:</strong> ' + escapeHtml(ex.hookForUp) + '</p>' +
+              '<div class="example-foot">' +
+                '<span class="example-pillar">' + escapeHtml(ex.pillarLabel) + '</span>' +
+                '<a class="m-link example-link" href="' + escapeHtml(ex.url) + '" target="_blank" rel="noopener noreferrer">' + linkLabel + '</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    if (catBtns.length) {
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.getAttribute('data-video-cat') || 'ALL';
+          triggerSquash(btn);
+          catBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          renderExamples();
+        });
+      });
+    }
 
     grid.addEventListener('click', (e) => {
       const playBtn = e.target && e.target.closest ? e.target.closest('[data-play-example]') : null;
@@ -1202,6 +1242,110 @@
       const id = Number(playBtn.getAttribute('data-play-example'));
       const ex = examples.find((item) => item.id === id);
       if (!ex) return;
+
+      if (ex.is21stReel && Array.isArray(ex.frames) && ex.frames.length) {
+        const frames = ex.frames;
+        let curIdx = 0;
+        let playing = !prefersReducedMotion();
+        let timer = null;
+
+        const barsHtml = frames.map((f, i) =>
+          '<button type="button" class="reel-bar' + (i === 0 ? ' is-active' : '') + '" data-reel-idx="' + i + '" aria-label="Jump to ' + escapeHtml(f.label) + '"><span class="reel-bar-fill"></span></button>'
+        ).join('');
+
+        const scenesHtml = frames.map((f, i) =>
+          '<button type="button" class="reel-scene-btn' + (i === 0 ? ' is-active' : '') + '" data-reel-idx="' + i + '">' +
+            '<span><strong>' + escapeHtml(f.label) + '</strong><br><span style="font-size:0.75rem;font-weight:700">' + escapeHtml(f.note) + '</span></span>' +
+            '<span class="m-chip m-chip--ink" style="flex:none">' + escapeHtml(f.block) + '</span>' +
+          '</button>'
+        ).join('');
+
+        const bodyHtml =
+          '<div class="reel-player-layout">' +
+            '<div class="reel-phone-stage">' +
+              '<div class="reel-bars">' + barsHtml + '</div>' +
+              '<div class="reel-viewport">' +
+                '<img id="reel-stage-img" src="' + escapeHtml(frames[0].img) + '" alt="' + escapeHtml(frames[0].label) + '">' +
+              '</div>' +
+              '<div class="reel-controls">' +
+                '<button type="button" id="reel-prev-btn" class="m-btn m-btn--sm m-btn--white">← Prev</button>' +
+                '<button type="button" id="reel-play-btn" class="m-btn m-btn--sm m-btn--yellow">' + (playing ? 'Pause' : 'Play') + '</button>' +
+                '<button type="button" id="reel-next-btn" class="m-btn m-btn--sm m-btn--white">Next →</button>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">' +
+                '<span class="m-chip m-chip--ink">' + escapeHtml(ex.handle) + '</span>' +
+                '<span class="m-chip m-chip--teal">' + escapeHtml(ex.viewsText) + '</span>' +
+                '<span class="m-chip m-chip--yellow">' + escapeHtml(ex.pillarLabel) + '</span>' +
+              '</div>' +
+              '<div class="m-card m-card--white" style="padding:14px;margin-top:12px">' +
+                '<span class="eyebrow">21st.dev Strategy Blueprint</span>' +
+                '<p style="margin:6px 0 0;font-weight:700;font-size:0.9rem">' + escapeHtml(ex.hookForUp) + '</p>' +
+              '</div>' +
+              '<div class="reel-scene-list" id="reel-scene-list">' + scenesHtml + '</div>' +
+            '</div>' +
+          '</div>';
+
+        modalController.open({
+          pill: ex.tag + ' · ' + ex.viewsText,
+          title: ex.title,
+          bodyHtml,
+          externalUrl: ex.url,
+          externalLabel: 'Open in 21st.dev Editor ↗',
+          onClose: () => {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        });
+
+        function showFrame(nextIdx) {
+          curIdx = (nextIdx + frames.length) % frames.length;
+          const imgEl = qs('#reel-stage-img');
+          const f = frames[curIdx];
+          if (imgEl && f) {
+            imgEl.src = f.img;
+            imgEl.alt = f.label;
+          }
+          qsa('.reel-bar').forEach((b, i) => {
+            b.classList.toggle('is-done', i < curIdx);
+            b.classList.toggle('is-active', i === curIdx);
+          });
+          qsa('.reel-scene-btn').forEach((b, i) => {
+            b.classList.toggle('is-active', i === curIdx);
+          });
+        }
+
+        function resetTimer() {
+          window.clearInterval(timer);
+          if (playing) {
+            timer = window.setInterval(() => showFrame(curIdx + 1), 2400);
+          }
+        }
+
+        qsa('[data-reel-idx]').forEach((el) => {
+          el.addEventListener('click', () => {
+            showFrame(Number(el.getAttribute('data-reel-idx')));
+            resetTimer();
+          });
+        });
+
+        const prevBtn = qs('#reel-prev-btn');
+        const nextBtn = qs('#reel-next-btn');
+        const toggleBtn = qs('#reel-play-btn');
+        if (prevBtn) prevBtn.addEventListener('click', () => { showFrame(curIdx - 1); resetTimer(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { showFrame(curIdx + 1); resetTimer(); });
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            playing = !playing;
+            toggleBtn.textContent = playing ? 'Pause' : 'Play';
+            resetTimer();
+          });
+        }
+
+        resetTimer();
+        return;
+      }
 
       const bodyHtml =
         '<div class="modal-embed-wrap">' +
@@ -1227,6 +1371,8 @@
         externalLabel: 'Watch on YouTube ↗'
       });
     });
+
+    renderExamples();
   }
 
   /* ========================================================================

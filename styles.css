@@ -2354,6 +2354,15 @@ main {
 /* ==========================================================================
    12. Section 10: Video Showcase (#examples)
    ========================================================================== */
+.examples-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
 .example-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
@@ -3301,6 +3310,106 @@ input[type="range"].m-range {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* 21st.dev 9:16 Interactive Multi-Scene Strategy Reel Player */
+.reel-player-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 310px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.reel-phone-stage {
+  background: var(--ink);
+  border: 3.5px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reel-bars {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 5px;
+}
+.reel-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 246, 233, 0.25);
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.reel-bar-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--yellow);
+  transition: width 0.2s linear;
+}
+.reel-bar.is-done .reel-bar-fill { width: 100%; background: var(--teal); }
+.reel-bar.is-active .reel-bar-fill { width: 100%; background: var(--pink); }
+.reel-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2.5px solid var(--bg);
+  background: var(--ink);
+}
+.reel-viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.reel-scene-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.reel-scene-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: var(--font-body-stack);
+  transition: transform 0.14s ease-out, background-color 0.14s ease-out;
+}
+.reel-scene-btn strong {
+  font-family: var(--font-display-stack);
+  font-size: var(--text-sm);
+}
+.reel-scene-btn.is-active {
+  background: var(--yellow);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+@media (max-width: 760px) {
+  .reel-player-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reel-phone-stage {
+    max-width: 300px;
+    margin-inline: auto;
+  }
 }
 
 /* ==========================================================================
